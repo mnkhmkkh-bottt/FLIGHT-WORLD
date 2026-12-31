@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#081426" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>FLIGHT WORLD</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>FLIGHT <b>WORLD</b><small>OPEN SKY EXPERIENCE</small></span></div>
+      <div class="region-pill"><span class="live-dot"></span><span id="regionName">İSTANBUL</span></div>
+      <button id="pauseBtn" class="icon-btn" aria-label="Duraklat">Ⅱ</button>
+    </div>
+    <div class="hud">
+      <div class="hud-cell"><small>HIZ</small><strong id="speed">000</strong><em>KM/H</em></div>
+      <div class="hud-cell"><small>İRTİFA</small><strong id="altitude">850</strong><em>M</em></div>
+      <div class="hud-cell"><small>YÖN</small><strong id="heading">000</strong><em>DEG</em></div>
+    </div>
+    <div class="mission-chip"><span>●</span> SERBEST UÇUŞ <small>•</small> V0.3.9 <small>•</small> <b id="missionAircraft">F-16 PROTOTİP</b></div>
+    <button id="hangarBtn" class="hangar-btn">✈ UÇAK & PİLOT</button>
+    <div class="region-switch" aria-label="Bölge seçimi">
+      <button class="region-btn active" data-zone="istanbul">İST</button>
+      <button class="region-btn" data-zone="ankara">ANK</button>
+      <button class="region-btn" data-zone="cappadocia">KAP</button>
+    </div>
+    <div class="touch-ui">
+      <div class="stick-wrap">
+        <div class="stick-label">UÇUŞ KONTROLÜ</div>
+        <div id="stick" class="stick"><div id="stickKnob" class="stick-knob"></div></div>
+      </div>
+      <div class="throttle-controls"><button id="throttleUp" aria-label="Gaz artır">+</button><small>GAZ <b id="throttleValue">55%</b></small><button id="throttleDown" aria-label="Gaz azalt">−</button></div>
+      <div class="right-controls">
+        <button id="boostBtn" class="control-btn boost"><span>▲</span><small>HIZLAN</small></button>
+        <button id="brakeBtn" class="control-btn"><span>▼</span><small>YAVAŞLA</small></button>
+        <button id="cameraBtn" class="control-btn camera"><span>◉</span><small>KAMERA</small></button>
+        <button id="soundBtn" class="control-btn camera"><span>♫</span><small>SES AÇ</small></button>
+        <button id="autopilotBtn" class="control-btn camera"><span>✦</span><small>OTOPİLOT</small></button>
+      </div>
+    </div>
+    <div id="hangarOverlay" class="hangar-overlay hidden">
+      <div class="hangar-card">
+        <div class="hangar-head"><div><small>FLIGHT WORLD / HANGAR</small><h2>UÇAK & PİLOT SEÇİMİ</h2></div><button id="hangarClose" class="close-btn">×</button></div>
+        <label>UÇAK MODELİ<select id="aircraftSelect"><option value="F16">F-16 • Gösteri jeti prototipi</option><option value="A320">Airbus A320</option><option value="A350">Airbus A350</option><option value="A380">Airbus A380</option><option value="B737">Boeing 737</option><option value="B787">Boeing 787</option><option value="EVTOL">eVTOL • Elektrikli hava aracı</option><option value="drone">Sivil keşif dronu</option><option value="HELI">Helikopter prototipi</option></select></label>
+        <label>KAPLAMA / SKIN<select id="skinSelect"><option value="turkish">Turkish Airlines renk teması</option><option value="lufthansa">Lufthansa renk teması</option><option value="emirates">Emirates renk teması</option><option value="qatar">Qatar Airways renk teması</option><option value="pegasus">Pegasus renk teması</option><option value="soloturk">SOLOTÜRK esintili siyah-altın</option><option value="stars">Türk Yıldızları esintili kırmızı-beyaz</option><option value="arctic">Arctic gri kamuflaj</option></select></label>
+        <label>PİLOT EKİPMANI<select id="pilotSelect"><option value="shadow">SHADOW • Siyah maskeli pilot</option><option value="elite">ELITE • Koyu vizör</option><option value="arctic">ARCTIC • Beyaz-gri</option><option value="desert">DESERT • Kum kamuflajı</option></select></label>
+        <label>GRAFİK KALİTESİ<select id="qualitySelect"><option value="low">Düşük</option><option value="medium">Orta</option><option value="high">Yüksek</option></select></label>
+        <p class="hangar-note">Uçuş araçları oyun amaçlıdır. Marka adları yalnızca model tipini belirtir; resmî logo ve arma kullanılmaz. Gerçek şehir verisi bu sürümde henüz çevrimdışı 3B veri değildir.</p>
+        <button id="runwayBtn" class="apply-btn">PİSTTEN KALKIŞ (MEVCUT UÇAK)</button>
+        <button id="applyHangar" class="apply-btn">SEÇİMLERİ UYGULA</button>
+      </div>
+    </div>
+    <div id="pauseOverlay" class="pause-overlay hidden">
+      <div class="pause-card"><div class="pause-symbol">Ⅱ</div><h1>UÇUŞ DURAKLATILDI</h1><p>Gökyüzü seni bekliyor.</p><button id="resumeBtn">UÇUŞA DÖN</button></div>
+    </div>
+    <div id="loading" class="loading"><div class="loader"></div><b>FLIGHT WORLD</b><span>UÇAK MODELLERİ HAZIRLANIYOR</span><div class="load-panel"><div class="load-top"><strong id="loadPercent">%0</strong><small id="loadFile">Cihazdaki dosyalar hazırlanıyor...</small></div><div class="load-track"><i id="loadBar"></i></div><div class="load-stats"><div><small>OKUNAN</small><b id="loadDone">0.00 MB</b></div><div><small>TOPLAM</small><b id="loadTotal">1.40 MB</b></div><div><small>KALAN</small><b id="loadRemaining">1.40 MB</b></div></div><p>Yerel oyun dosyaları hazırlanıyor.</p></div></div>
+    <div id="error" class="error hidden">3B grafik başlatılamadı. Tarayıcıda WebGL desteğini kontrol et; sayfayı güncelle ve yeniden dene.</div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
